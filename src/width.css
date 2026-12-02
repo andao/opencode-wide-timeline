@@ -1,0 +1,8 @@
+/* 覆盖会话列宽度：宽屏用用户设定值，窄屏自动收窄 */
+:root,
+:root[data-timeline-width] {
+  --container-session: min(
+    var(--wide-timeline-max, 1600px),
+    max(560px, calc(100% - 96px))
+  );
+}
