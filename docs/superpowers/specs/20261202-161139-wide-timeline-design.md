@@ -86,14 +86,19 @@ OpenCode 桌面版会话列的宽度由 CSS 变量 `--container-session` 控制�
 
 ```
 opencode-wide-timeline/
-├─ package.json          name + exports["./gui-experimental"]
-├─ vite.config.ts        @opencode/plugin/gui/vite preset
+├─ package.json          name + exports["."]（server）与 exports["./gui-experimental"]（GUI）
+├─ vite.config.ts        @opencode/plugin/gui/vite 预设
 ├─ tsconfig.json
-├─ src/gui.tsx           入口：Plugin.define + setup
+├─ .npmrc                跳过 peer 依赖安装（electron 等由应用自己提供）
+├─ src/server.ts         server 入口：只声明 id，GUI 的 id 由它派生
+├─ src/gui.tsx           GUI 入口：Plugin.define + setup + 设置行
+├─ src/width.ts          输入解析、持久化值夹紧、编辑回滚、写 CSS 变量
 ├─ src/width.css         宽度覆盖样式
-├─ src/settings.tsx      设置行组件
-└─ dist/gui-experimental.cjs   构建产物（CJS 单文件）
+├─ test/width.test.ts    10 个用例（node --test）
+└─ dist/gui-experimental.cjs   构建产物（CJS 单文件，已 gitignore）
 ```
+
+设置行没有单独拆文件：整块不足 40 行，且只有 `gui.tsx` 使用，拆开反而多一层 import。
 
 ### 加载方式
 
@@ -109,7 +114,7 @@ opencode-wide-timeline/
 | GUI 插件 API 标记 experimental | 升级后可能加载失败 | 失败时插件不生效，界面回到默认，不破坏应用 |
 | 与官方三档设置冲突 | 官方「时间线宽度」失效 | 已接受；用户可通过扩展开关临时停用插件 |
 | 插件 id 若落入保留命名空间 | GUI 不加载 | 使用独立 id，不使用 `opencode` 前缀 |
-| 仅 GUI 导出、无 server 入口 | 加载器可能拒绝 | 构建后立即验证；失败则补一个空 server 入口 |
+| GUI 的 id 来自 server 插件 | 没有 server 入口则 GUI 无法挂载 | 已确认：`src/server.ts` 必须存在，即使只声明 id |
 | 行长过长影响阅读 | 可读性下降 | 用户可把值调回 1000–1200 |
 
 ## 验证
