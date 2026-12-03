@@ -1,6 +1,6 @@
 {
   "name": "@andao007/opencode-wide-timeline",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Custom, window-adaptive session width for OpenCode Desktop",
   "license": "MIT",
   "author": "andao",
