@@ -4,6 +4,14 @@
   "description": "Custom, window-adaptive session width for OpenCode Desktop",
   "license": "MIT",
   "author": "andao",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andao/opencode-wide-timeline.git"
+  },
+  "homepage": "https://github.com/andao/opencode-wide-timeline#readme",
+  "bugs": {
+    "url": "https://github.com/andao/opencode-wide-timeline/issues"
+  },
   "type": "module",
   "keywords": [
     "opencode",
