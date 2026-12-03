@@ -1,5 +1,5 @@
 {
-  "name": "opencode-wide-timeline",
+  "name": "@andao007/opencode-wide-timeline",
   "version": "0.1.0",
   "description": "Custom, window-adaptive session width for OpenCode Desktop",
   "license": "MIT",
@@ -29,6 +29,9 @@
     "src",
     "README.md"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "vite build",
     "test": "node --test",

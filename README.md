@@ -2,6 +2,8 @@
 
 OpenCode 桌面版（OpenCode Desktop）的会话列宽度插件：把内容列的最大宽度从固定的 1000px 改为**用户自定义 + 随窗口自适应**。
 
+npm：https://www.npmjs.com/package/@andao007/opencode-wide-timeline
+
 ## 解决什么问题
 
 OpenCode 桌面版的会话列宽度只有三档：
@@ -34,7 +36,27 @@ OpenCode 桌面版的会话列宽度只有三档：
 
 ## 安装
 
-### 方式一：直接用打包好的目录
+### 方式一：从 npm 安装（推荐）
+
+```powershell
+opencode plugin add @andao007/opencode-wide-timeline
+```
+
+或者手动在 `~/.config/opencode/opencode.jsonc` 的 `plugins` 数组里加包名：
+
+```jsonc
+{
+  "plugins": [
+    "@andao007/opencode-wide-timeline"
+  ]
+}
+```
+
+然后**完全退出并重启** OpenCode 桌面版（含托盘图标）。
+
+包的构建产物已随包发布，安装时不需要 Node 或 `npm install`。
+
+### 方式二：直接用本地目录
 
 把整个目录放到一个固定位置，例如：
 
@@ -52,11 +74,9 @@ C:\Users\<你>\plugins\opencode-wide-timeline
 }
 ```
 
-然后**完全退出并重启** OpenCode 桌面版（含托盘图标）。
+然后同样重启桌面版。运行需要的只有 `dist/gui-experimental.cjs`，不需要 `npm install`。
 
-运行需要的只有 `dist/gui-experimental.cjs`，不需要 `npm install`。
-
-### 方式二：从源码构建
+### 方式三：从源码构建
 
 ```powershell
 cd opencode-wide-timeline
