@@ -1,7 +1,7 @@
 {
   "name": "@andao007/opencode-wide-timeline",
   "version": "0.1.1",
-  "description": "Custom, window-adaptive session width for OpenCode Desktop",
+  "description": "OpenCode Desktop plugin that sets a custom, window-adaptive width for the session column",
   "license": "MIT",
   "author": "andao",
   "repository": {
@@ -16,9 +16,14 @@
   "keywords": [
     "opencode",
     "opencode-plugin",
-    "desktop",
+    "opencode-desktop",
+    "opencode-gui",
+    "gui-plugin",
+    "session-width",
+    "chat-width",
     "timeline",
-    "width"
+    "layout",
+    "ui"
   ],
   "exports": {
     ".": "./src/server.ts",
@@ -27,7 +32,9 @@
   "files": [
     "dist",
     "src",
-    "README.md"
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
   ],
   "publishConfig": {
     "access": "public"
