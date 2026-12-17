@@ -12,6 +12,8 @@ OpenCode 桌面版插件：为会话列设置**自定义、随窗口自适应**�
 
 English: [README.md](README.md)
 
+> **状态：** 适用于 OpenCode 桌面版 2.4.x–2.5.x。2.6.0 起换了 GUI 插件运行时，本插件的界面不再加载。见[兼容性](#兼容性)。
+
 ## 安装
 
 ```sh
@@ -56,9 +58,18 @@ opencode plugin add @andao007/opencode-wide-timeline
 
 ## 兼容性
 
-在 OpenCode 桌面版 **2.4.3** 上验证通过。TUI 不受影响（终端宽度由终端决定），Web 版不加载 GUI 插件。
+| OpenCode 桌面版 | 状态 |
+|---|---|
+| 2.4.x – 2.5.x | ✅ 可用（在 2.4.3 上验证） |
+| 2.6.0 及以上 | ❌ GUI 不再加载 |
 
-插件依赖仍标记为 experimental 的 GUI 插件 API 和一个内部 CSS 变量，未来版本可能使其失效。失效时界面会回到官方宽度，不会弄坏应用。
+OpenCode 桌面版 2.6.0 用 Rune 取代了 Electron，GUI 插件改用 Psychoscript（`plugin.toml` + 纯 JavaScript）。本插件发布的旧版 `.cjs` GUI bundle 会被拒绝（`legacy Electron .cjs GUI bundle is no longer supported`），设置行和宽度覆盖都不会加载。server 入口仍然会加载，但没有可见效果。
+
+原生自定义宽度正在 [anomalyco/opencode#53382](https://github.com/anomalyco/opencode/issues/53382) 讨论；等它落地或出现对应的插件接口后，本插件再跟进 2.x。
+
+TUI 不受影响（终端宽度由终端决定），Web 版不加载 GUI 插件。
+
+插件依赖早期 Electron 时代的 experimental GUI 插件 API 和一个内部 CSS 变量，失效时界面会回到官方宽度，不会弄坏应用。
 
 ## 卸载
 

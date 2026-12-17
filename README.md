@@ -12,6 +12,8 @@ On large screens the built-in options stop at 1000px and leave wide empty margin
 
 中文说明：[README.zh-CN.md](README.zh-CN.md)
 
+> **Status:** works on OpenCode Desktop 2.4.x–2.5.x. OpenCode Desktop 2.6.0+ replaced the GUI plugin runtime and no longer loads this plugin's interface. See [Compatibility](#compatibility).
+
 ## Install
 
 ```sh
@@ -56,9 +58,18 @@ Wide windows use your value; narrow windows and open side panels shrink it, and 
 
 ## Compatibility
 
-Tested with OpenCode Desktop **2.4.3**. The TUI is unaffected, because terminal width comes from the terminal. The web app does not load GUI plugins.
+| OpenCode Desktop | Status |
+|---|---|
+| 2.4.x – 2.5.x | ✅ Works (tested on 2.4.3) |
+| 2.6.0 and later | ❌ GUI no longer loads |
 
-The plugin relies on the experimental GUI plugin API and on an internal CSS variable, so a future OpenCode release may stop it from working. If it stops loading, the interface falls back to the built-in width.
+OpenCode Desktop 2.6.0 replaced Electron with Rune and moved GUI plugins to Psychoscript (`plugin.toml` + plain JavaScript). The legacy `.cjs` GUI bundle this plugin ships is rejected (`legacy Electron .cjs GUI bundle is no longer supported`), so the settings row and the width override do not load. The server entry still loads, but it has no visible effect.
+
+A native custom width is being discussed in [anomalyco/opencode#53382](https://github.com/anomalyco/opencode/issues/53382); this plugin will be revisited as 2.x once that lands or a plugin hook for it exists.
+
+The TUI is unaffected, because terminal width comes from the terminal. The web app does not load GUI plugins.
+
+The plugin works on the experimental Electron-era GUI plugin API and on an internal CSS variable; if it stops loading, the interface falls back to the built-in width.
 
 ## Uninstall
 
