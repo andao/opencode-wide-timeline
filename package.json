@@ -1,6 +1,6 @@
 {
   "name": "@andao007/opencode-wide-timeline",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "OpenCode Desktop plugin that sets a custom, window-adaptive width for the session column",
   "license": "MIT",
   "author": "andao",
